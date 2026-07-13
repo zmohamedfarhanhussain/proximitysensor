@@ -1,0 +1,33 @@
+int sigPin = 9; // The single signal pin
+
+void setup() {
+  // We don't need to set pinMode here because it changes dynamically in the loop
+}
+
+void loop() {
+  // 1. Set the pin as an OUTPUT to send a quick sound wave out
+  pinMode(sigPin, OUTPUT);
+  digitalWrite(sigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(sigPin, HIGH);
+  delayMicroseconds(5);
+  digitalWrite(sigPin, LOW);
+
+  // 2. Immediately switch the SAME pin to an INPUT to listen for the bounce back
+  pinMode(sigPin, INPUT);
+  long duration = pulseIn(sigPin, HIGH);
+  
+  // 3. Convert time into centimeters
+  long distance = (duration * 0.034) / 2; 
+
+  // 4. THE MAIN LOGIC: Turn on warning light if closer than 50cm
+  // (Assuming your LED is still connected to pin 13)
+  pinMode(13, OUTPUT); 
+  if (distance < 50) { 
+    digitalWrite(13, HIGH); // DANGER: Light ON
+  } else {
+    digitalWrite(13, LOW);  // SAFE: Light OFF
+  }
+  
+  delay(100); 
+}
